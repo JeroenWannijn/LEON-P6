@@ -5,6 +5,16 @@ reusable UDP Parameters
 import numpy as np
 from openeo.api.process import Parameter
 
+# Job options the backend applies by default to batch jobs that call the UDP directly.
+# Options passed explicitly to `create_job` take precedence.
+# The S1 chain needs more memory than the CDSE defaults (j-2612031036064f8787a88e60977f1c82 failed);
+# 4G + 4G peaked at ~7 GB per executor (j-2612041507064caa83c00a7ea700aa65).
+DEFAULT_JOB_OPTIONS = {
+    "executor-memory": "4G",
+    "executor-memoryOverhead": "4G",
+    "python-memory": "disable",
+}
+
 spatial_extent = {
     "west": 30.55,
     "south": 1.07,
