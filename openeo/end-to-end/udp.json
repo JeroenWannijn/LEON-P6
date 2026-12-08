@@ -49,7 +49,7 @@
           "from_parameter": "speckle_filter_temporal_window"
         }
       },
-      "namespace": "https://raw.githubusercontent.com/Assimila/LEON-P6/refs/heads/openeo-on-main/openeo/s1-processing/udp.json"
+      "namespace": "https://raw.githubusercontent.com/JeroenWannijn/LEON-P6/refs/heads/test/adm4-clip/openeo/s1-processing/udp.json"
     },
     "deforestation1": {
       "process_id": "deforestation",
@@ -93,11 +93,14 @@
         "spatial_extent": {
           "from_parameter": "spatial_extent"
         },
+        "adm_boundaries": {
+          "from_parameter": "adm_boundaries"
+        },
         "spatial_resolution": {
           "from_parameter": "spatial_resolution"
         }
       },
-      "namespace": "https://raw.githubusercontent.com/Assimila/LEON-P6/refs/heads/openeo-on-main/openeo/kpis/udp.json",
+      "namespace": "https://raw.githubusercontent.com/JeroenWannijn/LEON-P6/refs/heads/test/adm4-clip/openeo/kpis/udp.json",
       "result": true
     }
   },
@@ -110,6 +113,11 @@
       "type": "object",
       "subtype": "vector-cube"
     }
+  },
+  "default_job_options": {
+    "executor-memory": "4G",
+    "executor-memoryOverhead": "4G",
+    "python-memory": "disable"
   },
   "parameters": [
     {
@@ -199,12 +207,21 @@
         }
       ],
       "default": {
-        "west": 30.55,
-        "south": 1.07,
-        "east": 31.23,
-        "north": 1.55
+        "west": 30.944,
+        "south": 1.273,
+        "east": 31.044,
+        "north": 1.373,
+        "crs": "EPSG:4326"
       },
       "optional": true
+    },
+    {
+      "name": "adm_boundaries",
+      "description": "Uganda ADM-4 boundaries (GeoJSON FeatureCollection) already clipped to spatial_extent.",
+      "schema": {
+        "type": "object",
+        "subtype": "geojson"
+      }
     },
     {
       "name": "canopy_cover_threshold",
@@ -344,10 +361,5 @@
       "default": 0.1,
       "optional": true
     }
-  ],
-  "default_job_options": {
-    "executor-memory": "4G",
-    "executor-memoryOverhead": "4G",
-    "python-memory": "disable"
-  }
+  ]
 }
